@@ -120,3 +120,18 @@ Here is an example of a script in `hoice`'s language:
 
 (infer)
 ```
+
+On this example, and at the time of writing, `hoice` replies with
+
+```clojure
+(safe
+  (define-pred pi_1
+    ( (v_0 Int) )
+    true
+  )
+  (define-pred pi_2
+    ( (v_0 Int) (v_1 Int) )
+    (or (= v_1 91) (and (not (= v_1 91)) (not (<= v_0 101)) (= (- v_0 v_1) 10)))
+  )
+)
+```
