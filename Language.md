@@ -1,0 +1,79 @@
+# Language
+
+The script language `hoice` supports is a drastically simplified version of [the SMT-LIB 2 standard's language](http://smtlib.cs.uiowa.edu/language.shtml). It relies heavily on S-expressions.
+
+The language provides **commands** to *declare* predicates (`declare-pred`) that `hoice` will (try to) infer, and *define* horn clauses (`clause`) that the predicates must verify.
+
+The single **query** of the language is `infer`, which tells `hoice` that all predicates have been declared and all horn clauses defined, and that it must now solve the problem.
+
+The semicolon character `;` starts a single line comment and can appear anywhere. There is no multi-line comment.
+
+
+## Input
+
+Types and expressions are defined as follows.
+
+```ebnf
+type    = "Bool" | "Int"
+
+expr    = "(", op, expr*, ")"     (* Operator application *)
+        | "(", id, expr*, ")"     (* Predicate application *)
+        | cst | id
+id      = "[a-zA-Z][a-zA-Z0-9_]*" (* Unquoted ident *)
+        | "|[^|]*|"               (* Quoted ident *)
+cst     = "true" | "false" | "0" | "[1-9][0-9]*"
+op      = "=" | "and" | "or" | "not"
+        | "<=" | "<" | ">=" | ">"
+        | "+" | "*" | "-" | "/" | "mod"
+```
+
+The two commands are
+
+```ebnf
+command       = declare_pred | horn_clause
+
+declare_pred  = "(", "declare-pred", id,
+                  "(", { "(", type, ")" }, ")",     (* Signature *)
+                ")"
+
+horn_clause   = "(", "clause", id,
+                  "(", { "(", id, type, ")" }, ")", (* Free variables *)
+                  expr                              (* Body *)
+                ")"
+```
+
+The only query is
+
+```ebnf
+infer = "(", "infer", ")"
+```
+
+A script is thus defined as
+
+```ebnf
+script = { command }, infer
+```
+
+
+## Output
+
+When running in verbose mode, `hoice` will output information as comments, *i.e.* lines starting with the character `;`.
+
+An error has form
+
+```ebnf
+error = "(", "error", "\"[^\"]*\"", ")"
+```
+Notice in particular that error messages (between the double quotes) may include new lines.
+
+If `hoice` manages to infer predicates verifying all the clauses, it will output a *safe* result as defined by
+
+```ebnf
+safe      = "(", "safe", { "pred_def" }, ")"
+pred_def  = "(", "define-pred", id,
+              "(", { "(", id, type, ")" } ")" (* Arguments *)
+              expr                            (* Body *)
+            ")"
+```
+
+> **NB**: `hoice` can, currently, only output *safe* results. Hence, if no predicates satisfying the horn clauses exist, it will eventually return an error saying that it gave up.
