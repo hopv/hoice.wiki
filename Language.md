@@ -89,7 +89,7 @@ pred_def  = "(", "define-pred", id,
 
 Here is an example of a script in `hoice`'s language:
 
-``
+```clojure
 ( declare-pred pi_1 (Int    ) )
 ( declare-pred pi_2 (Int Int) )
 
