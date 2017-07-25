@@ -19,9 +19,9 @@ type    = "Bool" | "Int" ;
 expr    = "(", op, expr*, ")" ;   (* Operator application *)
         | "(", id, expr*, ")" ;   (* Predicate application *)
         | cst | id
-id      = "[a-zA-Z][a-zA-Z0-9_]*" (* Unquoted ident *)
-        | "|[^|]*|" ;             (* Quoted ident *)
-cst     = "true" | "false" | "0" | "[1-9][0-9]*" ;
+id      = ?[a-zA-Z][a-zA-Z0-9_]*? (* Unquoted ident *)
+        | ?|[^|]*|? ;             (* Quoted ident *)
+cst     = "true" | "false" | "0" | ?[1-9][0-9]*? ;
 op      = "=" | "and" | "or" | "not"
         | "<=" | "<" | ">=" | ">"
         | "+" | "*" | "-" | "/" | "mod" ;
@@ -44,9 +44,8 @@ horn_clause   = "(", "clause", id,
 ```
 The semantics of the body of the `clause` command with left-hand side `( e_1 ... e_n )` and right-hand side `rhs` is
 
-```scheme
-rhs ; if n = 0
-(=> (and e_1 ... e_n) rhs) ; otherwise
+```clojure
+(=> (and e_1 ... e_n) rhs)
 ```
 
 The only query is
@@ -69,14 +68,14 @@ When running in verbose mode, `hoice` will output information as comments, *i.e.
 An error has form
 
 ```ebnf
-error = "(", "error", "\"[^\"]*\"", ")" ;
+error = "(", "error", ?"[^"]*"?, ")" ;
 ```
 Notice in particular that error messages (between the double quotes) may include new lines.
 
 If `hoice` manages to infer predicates verifying all the clauses, it will output a *safe* result as defined by
 
 ```ebnf
-safe      = "(", "safe", { "pred_def" }, ")" ;
+safe      = "(", "safe", { pred_def }, ")" ;
 pred_def  = "(", "define-pred", id,
               "(", { "(", id, type, ")" } ")" (* Arguments *)
               expr                            (* Body *)
@@ -90,9 +89,7 @@ pred_def  = "(", "define-pred", id,
 
 Here is an example of a script in `hoice`'s language:
 
-```scheme
-; A simple example.
-
+``
 ( declare-pred pi_1 (Int    ) )
 ( declare-pred pi_2 (Int Int) )
 
