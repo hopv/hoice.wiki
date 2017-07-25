@@ -21,7 +21,7 @@ expr    = "(", op, expr*, ")" ;   (* Operator application *)
         | cst | id
 id      = "[a-zA-Z][a-zA-Z0-9_]*" (* Unquoted ident *)
         | "|[^|]*|" ;             (* Quoted ident *)
-cst     = "true" | "false" | "0" | "[1-9][0-9]*"
+cst     = "true" | "false" | "0" | "[1-9][0-9]*" ;
 op      = "=" | "and" | "or" | "not"
         | "<=" | "<" | ">=" | ">"
         | "+" | "*" | "-" | "/" | "mod" ;
@@ -44,7 +44,7 @@ horn_clause   = "(", "clause", id,
 ```
 The semantics of the body of the `clause` command with left-hand side `( e_1 ... e_n )` and right-hand side `rhs` is
 
-```lisp
+```scheme
 rhs ; if n = 0
 (=> (and e_1 ... e_n) rhs) ; otherwise
 ```
@@ -90,7 +90,7 @@ pred_def  = "(", "define-pred", id,
 
 Here is an example of a script in `hoice`'s language:
 
-```lisp
+```scheme
 ; A simple example.
 
 ( declare-pred pi_1 (Int    ) )
