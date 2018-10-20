@@ -1,6 +1,6 @@
 Hoice currently supports a subset of the [SMT-LIB 2.6](http://smtlib.cs.uiowa.edu/) Horn clause format used by the [SV-COMP](https://github.com/sosy-lab/sv-benchmarks/tree/master/clauses).
 
-The only sorts supported are `Bool`, `Int`, `Real` and `Array`. Note that internally, reasoning about `Array` is in a very early stage. Should you use `Array`s, expect a lot of `unknown`.
+The basic sorts supported are `Bool`, `Int`, `Real` and `Array`. Note that internally, reasoning about `Array`s is in a very early stage. Should you use `Array`s, expect a lot of `unknown`. Hoice also supports [datatypes].
 
 Hoice supports `define-fun`s and let-bindings.
 
@@ -75,4 +75,8 @@ uniquely defining predicate `<ident>` declared by the script, and has the same s
 
 # Examples
 
-Take a look at [our benchmarks](https://github.com/hopv/benchmarks/tree/master/clauses/lia) for a better feel of the format.
+Take a look at [our benchmarks] for a better feel of the format.
+
+[datatypes]: Datatypes (datatypes wiki page)
+[our benchmarks]: https://github.com/hopv/benchmarks/tree/master/clauses/lia
+(our Horn clause benchmarks)
